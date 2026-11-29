@@ -35,6 +35,7 @@ public class EquipmentDTO {
     private Date scrapDate;
     private String supplier;
     private String manufacturer;
+    private String imageUrl;
     private Boolean isAbnormal;
     private Boolean borrowable;
     private String allowedBorrowTypes;

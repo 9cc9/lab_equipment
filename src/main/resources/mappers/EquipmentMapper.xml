@@ -80,6 +80,7 @@
             scrap_date = #{scrapDate},
             supplier = #{supplier},
             manufacturer = #{manufacturer},
+            image_url = #{imageUrl},
             is_abnormal = #{isAbnormal},
             borrowable = #{borrowable},
             allowed_borrow_types = #{allowedBorrowTypes},
