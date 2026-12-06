@@ -34,6 +34,17 @@ public class AliyunOssService {
     }
 
     public String uploadStudentIdentityProof(String studentNo, MultipartFile file) {
+        return upload(file, normalizePrefix(properties.getStudentIdentityPrefix())
+                + sanitizeStudentNo(studentNo) + "/");
+    }
+
+    public String uploadEquipmentImage(String assetCode, MultipartFile file) {
+        AssertUtil.notBlank(assetCode, "设备编号不能为空");
+        return upload(file, normalizePrefix(properties.getEquipmentImagePrefix())
+                + sanitizeStudentNo(assetCode) + "/");
+    }
+
+    private String upload(MultipartFile file, String prefix) {
         assertConfigured();
         AssertUtil.notNull(file, "请选择图片");
         AssertUtil.isTrue(!file.isEmpty(), "请选择图片");
@@ -43,9 +54,7 @@ public class AliyunOssService {
         AssertUtil.isTrue(ALLOWED_CONTENT_TYPES.contains(contentType), "仅支持 jpg、png、webp、gif 图片");
 
         String ext = resolveExtension(file.getOriginalFilename(), contentType);
-        String safeStudentNo = sanitizeStudentNo(studentNo);
-        String objectKey = normalizePrefix(properties.getStudentIdentityPrefix()) + safeStudentNo + "/"
-                + UUID.randomUUID().toString().replace("-", "") + ext;
+        String objectKey = prefix + UUID.randomUUID().toString().replace("-", "") + ext;
 
         OSS client = buildClient();
         try {
@@ -67,8 +76,9 @@ public class AliyunOssService {
             return false;
         }
         String trimmed = url.trim();
-        String prefix = buildPublicUrl(normalizePrefix(properties.getStudentIdentityPrefix()));
-        return trimmed.startsWith(prefix);
+        String studentPrefix = buildPublicUrl(normalizePrefix(properties.getStudentIdentityPrefix()));
+        String equipmentPrefix = buildPublicUrl(normalizePrefix(properties.getEquipmentImagePrefix()));
+        return trimmed.startsWith(studentPrefix) || trimmed.startsWith(equipmentPrefix);
     }
 
     private void assertConfigured() {

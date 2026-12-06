@@ -42,4 +42,13 @@ public class OssProperties {
         }
         return base + "/student_identity/";
     }
+
+    /** 设备展示图片对象键前缀：{objectPrefix}/equipment/ */
+    public String getEquipmentImagePrefix() {
+        String base = StringUtils.defaultIfBlank(objectPrefix, "lab_equipment").trim();
+        while (base.endsWith("/")) {
+            base = base.substring(0, base.length() - 1);
+        }
+        return base + "/equipment/";
+    }
 }

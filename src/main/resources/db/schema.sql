@@ -84,6 +84,7 @@ CREATE TABLE `le_equipment`
     `scrap_date`       DATE           NULL,
     `supplier`         VARCHAR(256)   NULL,
     `manufacturer`     VARCHAR(256)   NULL,
+    `image_url`        VARCHAR(1024)  NULL COMMENT '设备展示图片 OSS URL',
     `is_abnormal`      TINYINT(1)     NOT NULL DEFAULT 0,
     `ext_info`         MEDIUMTEXT     NULL,
     `created_at`       DATETIME       NOT NULL,

@@ -493,6 +493,7 @@ public class EquipmentBorrowServiceImpl implements EquipmentBorrowService {
                 .assetCode(entity.getAssetCode())
                 .name(entity.getName())
                 .brand(entity.getBrand())
+                .imageUrl(entity.getImageUrl())
                 .model(entity.getModel())
                 .roomCode(roomCode)
                 .roomName(roomName)

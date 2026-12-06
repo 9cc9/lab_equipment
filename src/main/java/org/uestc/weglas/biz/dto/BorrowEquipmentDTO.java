@@ -12,6 +12,7 @@ public class BorrowEquipmentDTO {
     private String assetCode;
     private String name;
     private String brand;
+    private String imageUrl;
     private String model;
     private String roomCode;
     private String roomName;
